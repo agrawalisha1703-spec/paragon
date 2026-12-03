@@ -101,6 +101,7 @@
                     <archive>
                         <manifest>
                             <mainClass>io.paragon.cli.ManualTestRunner</mainClass>
+                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                         </manifest>
                     </archive>
                 </configuration>
@@ -139,6 +140,7 @@
                     <archive>
                         <manifest>
                             <mainClass>io.paragon.cli.ManualTestRunner</mainClass>
+                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                         </manifest>
                     </archive>
                     <descriptorRefs>

@@ -90,6 +90,8 @@ java -jar target/paragon-cli-0.1.0-jar-with-dependencies.jar -f tests.yaml
 | `-u`, `--base-url` | Custom endpoint URL (for OpenAI/Anthropic-compatible gateways or proxies) |
 | `-c`, `--cache` | Cache responses so repeated prompts are not sent again |
 | `-o`, `--html` | Write an HTML report (optional path; default `paragon-report.html`) |
+| `--help` | Print usage, options, and an example, then exit |
+| `--version` | Print the build version and exit |
 
 The process exits with code `0` when all tests pass and `1` when any test fails, so CI pipelines can block a release automatically.
 

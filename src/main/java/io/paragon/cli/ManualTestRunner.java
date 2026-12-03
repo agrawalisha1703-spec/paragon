@@ -39,7 +39,30 @@ public class ManualTestRunner {
             String model = null;
 
             for (int i = 0; i < args.length; i++) {
-                if (args[i].equals("-f") || args[i].equals("--file")) {
+                if ("--help".equals(args[i])) {
+                    System.out.println("""
+                            Usage: java -jar <paragon-jar> [options]
+
+                            Options:
+                              -f, --file <path>       Load tests from a YAML file
+                              -p, --provider <name>   Choose mock, openai, or anthropic
+                              -k, --api-key <key>     Set the provider API key
+                              -m, --model <name>      Choose the model
+                              -u, --base-url <url>    Set a custom provider URL
+                              -c, --cache             Cache responses
+                              -o, --html [path]       Write an HTML report
+                              --help                  Show this help message
+                              --version               Show the build version
+
+                            Example:
+                              java -jar <paragon-jar> -f sample-tests/invoice-generation.yaml -p mock
+                            """);
+                    return;
+                } else if ("--version".equals(args[i])) {
+                    String version = ManualTestRunner.class.getPackage().getImplementationVersion();
+                    System.out.println("Paragon " + (version == null ? "unknown" : version));
+                    return;
+                } else if (args[i].equals("-f") || args[i].equals("--file")) {
                     testFilePath = args[++i];
                 } else if (args[i].equals("-k") || args[i].equals("--api-key")) {
                     apiKey = args[++i];
